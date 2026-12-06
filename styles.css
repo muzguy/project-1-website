@@ -1,0 +1,743 @@
+/* ==========================================================================
+   Skyward — Space & Astronomy Explorer Stylesheet
+   Pure CSS3 using Custom Properties, Flexbox, CSS Grid, and Media Queries
+   ========================================================================== */
+
+:root {
+  /* Dark-slate color palette */
+  --bg-page: #0b1117;
+  --bg-alt: #101720;
+  --bg-surface: #151e29;
+  --bg-surface-hover: #1a2533;
+  --bg-header: rgba(11, 17, 23, 0.92);
+
+  /* Text hierarchy */
+  --text-primary: #e6edf3;
+  --text-secondary: #a2b3c6;
+  --text-muted: #7c8fa4;
+
+  /* Technical accents (muted slate-blue and instrument amber) */
+  --accent-blue: #7aa6d6;
+  --accent-blue-soft: rgba(122, 166, 214, 0.14);
+  --accent-amber: #d4a359;
+  --border-subtle: #243242;
+  --border-strong: #34475c;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+
+  /* Layout & spacing */
+  --max-width: 1140px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+/* Base reset & accessible defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin-top: 0;
+  color: var(--text-secondary);
+}
+
+/* Offset anchor jumps so the sticky header does not cover section headings */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.container {
+  width: min(var(--max-width), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation (Flexbox)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-size: 1.05rem;
+}
+
+.brand-text small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav a:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Section & Typography Helpers
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-bottom: var(--space-lg);
+}
+
+.section-header h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+
+.section-header p:last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: #091119;
+}
+
+.btn-primary:hover {
+  background-color: #93bae4;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section (CSS Grid)
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.hero-copy h1 {
+  font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+  margin-bottom: 0.9rem;
+}
+
+.lead {
+  font-size: 1.05rem;
+  max-width: 58ch;
+  margin-bottom: var(--space-md);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-metrics dt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hero-metrics dd {
+  margin: 0.2rem 0 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.hero-figure {
+  margin: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.hero-figure figcaption {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Panels
+   -------------------------------------------------------------------------- */
+.card,
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.panel {
+  padding: var(--space-md);
+}
+
+.panel h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.panel-intro {
+  font-size: 0.93rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* Missions Grid */
+.missions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.mission-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--border-strong);
+}
+
+.card-media {
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: var(--space-md);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.7rem;
+}
+
+.meta-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.card-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.spec-list {
+  margin: var(--space-sm) 0 0;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.spec-list li + li {
+  margin-top: 0.4rem;
+}
+
+.spec-list strong {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Stargazing Checklists & Aside
+   -------------------------------------------------------------------------- */
+.checklist-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.checklist-groups {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.check-list,
+.step-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.check-list li + li,
+.step-list li + li {
+  margin-top: 0.65rem;
+}
+
+.check-list strong,
+.step-list strong {
+  color: var(--text-primary);
+}
+
+.aside-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.aside-media {
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.aside-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.aside-card h3,
+.aside-card p,
+.aside-card .bortle-list {
+  padding-inline: var(--space-md);
+}
+
+.aside-card h3 {
+  margin-top: var(--space-md);
+}
+
+.bortle-list {
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.bortle-list li {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bortle-list span {
+  display: inline-block;
+  min-width: 5.5rem;
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Ground vs. Space Observatories
+   -------------------------------------------------------------------------- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background-color: var(--bg-alt);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.compare-table tbody th {
+  color: var(--text-primary);
+  font-weight: 600;
+  width: 24%;
+}
+
+.compare-table tbody td {
+  color: var(--text-secondary);
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   Observation Log Notes
+   -------------------------------------------------------------------------- */
+.notes-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.notes-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.log-entry {
+  padding: var(--space-md);
+}
+
+.log-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.log-header time {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.log-entry h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.7rem;
+}
+
+.log-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.log-meta dt {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.log-meta dd {
+  margin: 0.15rem 0 0;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.log-entry p:last-child {
+  margin-bottom: 0;
+}
+
+.log-guide p {
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding-block: var(--space-lg);
+  background-color: var(--bg-page);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.footer-brand strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.footer-brand p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-nav a {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Media Queries (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero-grid,
+  .checklist-layout,
+  .notes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .missions-grid,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-xl: 2.75rem;
+  }
+
+  .container {
+    width: min(var(--max-width), 100% - 1.5rem);
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-nav ul {
+    gap: 0.25rem;
+  }
+
+  .site-nav a {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-metrics,
+  .log-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

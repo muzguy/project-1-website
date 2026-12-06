@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Skyward is a practical field guide to notable space missions, beginner stargazing checklists, ground vs. space observatories, and observation log notes.">
+  <title>Skyward | Space &amp; Astronomy Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <!-- Sticky top navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span class="brand-text">
+          <strong>Skyward</strong>
+          <small>Space &amp; Astronomy Explorer</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#stargazing">Stargazing</a></li>
+          <li><a href="#observatories">Observatories</a></li>
+          <li><a href="#notes">Log Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero introduction section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Observational Reference &amp; Mission Index</p>
+          <h1 id="hero-title">Practical Astronomy, From Backyard Skies to Deep-Space Probes</h1>
+          <p class="lead">
+            Skyward organizes core astronomy fundamentals into one structured reference:
+            landmark spaceflight missions, a field-tested stargazing checklist, engineering
+            trade-offs between ground and orbital observatories, and dated observation logs.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#missions">Browse Space Missions</a>
+            <a class="btn btn-secondary" href="#stargazing">Stargazing Checklist</a>
+          </div>
+          <dl class="hero-metrics" aria-label="Reference overview">
+            <div>
+              <dt>Focus Areas</dt>
+              <dd>4 Core Modules</dd>
+            </div>
+            <div>
+              <dt>Optics Baseline</dt>
+              <dd>Naked Eye &amp; 10x50</dd>
+            </div>
+            <div>
+              <dt>Reference Epoch</dt>
+              <dd>J2000.0 / UTC</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="images/hero-nebula.jpg"
+            alt="Deep-space emission nebula showing cosmic dust pillars in slate-blue and warm copper tones against a dark starfield"
+            width="1280"
+            height="720"
+          >
+          <figcaption>
+            Emission nebula dust pillars: dense regions of ionized hydrogen and interstellar dust where new stars form.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 1: Notable Space Missions -->
+    <section id="missions" class="section" aria-labelledby="missions-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">01 / Spaceflight Archive</p>
+          <h2 id="missions-heading">Notable Space Missions</h2>
+          <p>
+            Four milestones in robotic and crewed exploration, selected for the scientific
+            instruments and orbital techniques they introduced.
+          </p>
+        </header>
+
+        <div class="missions-grid">
+          <article class="card mission-card">
+            <figure class="card-media">
+              <img
+                src="images/apollo-lunar.jpg"
+                alt="Archival-style view of the cratered lunar surface with a lunar lander module under a dark sky"
+                width="1200"
+                height="675"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">1969</span>
+                <span class="meta-label">Crewed Lunar Landing</span>
+              </div>
+              <h3>Apollo 11</h3>
+              <p>
+                First crewed mission to land on the Moon at Mare Tranquillitatis, demonstrating
+                lunar orbit rendezvous and returning basalt samples for radiometric dating.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Launch Vehicle:</strong> Saturn V (3-stage heavy lift)</li>
+                <li><strong>Surface Time:</strong> 21 hours 36 minutes</li>
+                <li><strong>Sample Return:</strong> 21.55 kg of lunar rock and regolith</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card mission-card">
+            <figure class="card-media">
+              <img
+                src="images/jwst-deepfield.jpg"
+                alt="Deep-field astronomical photograph showing thousands of distant amber and white galaxies with six-point diffraction spikes"
+                width="1200"
+                height="675"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">2021</span>
+                <span class="meta-label">Sun-Earth L2 Orbit</span>
+              </div>
+              <h3>James Webb Space Telescope</h3>
+              <p>
+                Segmented infrared space observatory stationed 1.5 million km from Earth,
+                observing high-redshift galaxies and exoplanet atmospheric spectra.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Primary Mirror:</strong> 6.5 m (18 hexagonal beryllium segments)</li>
+                <li><strong>Operating Band:</strong> 0.6 to 28.3 micrometers (IR)</li>
+                <li><strong>Thermal Shield:</strong> 5-layer Kapton sunshield</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card mission-card mission-card-compact">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">1977</span>
+                <span class="meta-label">Interstellar Space</span>
+              </div>
+              <h3>Voyager 1</h3>
+              <p>
+                Conducted flybys of Jupiter and Saturn before crossing the heliopause in 2012,
+                becoming the farthest human-made spacecraft still transmitting telemetry.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Power Source:</strong> 3 plutonium-238 RTGs</li>
+                <li><strong>Key Discovery:</strong> Active volcanism on Jupiter's moon Io</li>
+                <li><strong>Payload:</strong> Plasma wave, magnetometer, and Golden Record</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card mission-card mission-card-compact">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">2021</span>
+                <span class="meta-label">Jezero Crater, Mars</span>
+              </div>
+              <h3>Mars Perseverance</h3>
+              <p>
+                Nuclear-powered rover studying an ancient Martian river delta to search for
+                biosignatures and cache core samples for future retrieval.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Tech Demo:</strong> Ingenuity helicopter (72 powered flights)</li>
+                <li><strong>MOXIE Experiment:</strong> Generated oxygen from Martian CO2</li>
+                <li><strong>Landing System:</strong> Sky-crane with terrain-relative navigation</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Beginner Stargazing Checklists -->
+    <section id="stargazing" class="section section-alt" aria-labelledby="stargazing-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">02 / Field Preparation</p>
+          <h2 id="stargazing-heading">Beginner Stargazing Checklists</h2>
+          <p>
+            Consistent night-sky sessions depend more on preparation and dark adaptation than on
+            expensive telescopes. Use these two checklists before heading outside.
+          </p>
+        </header>
+
+        <div class="checklist-layout">
+          <div class="checklist-groups">
+            <article class="panel">
+              <h3>Essential Kit Checklist</h3>
+              <p class="panel-intro">Pack light so setup takes under five minutes in the dark.</p>
+              <ul class="check-list">
+                <li>
+                  <strong>Red-light headlamp:</strong> Dim red LED preserves night vision while reading star charts.
+                </li>
+                <li>
+                  <strong>7x50 or 10x50 binoculars:</strong> Wide field of view makes finding clusters and the Milky Way easier than a narrow-field telescope.
+                </li>
+                <li>
+                  <strong>Planisphere or offline star map:</strong> Printed chart or dimmed red-screen mode with mobile notifications silenced.
+                </li>
+                <li>
+                  <strong>Cold-weather layers:</strong> Clear nights cool rapidly after midnight even in mild climates.
+                </li>
+                <li>
+                  <strong>Hardbound field notebook:</strong> Mechanical pencil and binder clip for recording timestamps and rough sketches.
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <h3>Six-Step Session Routine</h3>
+              <p class="panel-intro">Follow this sequence from planning at home to packing up.</p>
+              <ol class="step-list">
+                <li>
+                  <strong>Check weather &amp; Moon phase:</strong> Aim for cloud cover below 20% and target faint deep-sky objects near New Moon.
+                </li>
+                <li>
+                  <strong>Arrive before astronomical twilight:</strong> Inspect the ground for obstacles and orient your compass directions (N, E, S, W).
+                </li>
+                <li>
+                  <strong>Dark-adapt for 25 minutes:</strong> Avoid white phone screens so rhodopsin builds up in your retinal rod cells.
+                </li>
+                <li>
+                  <strong>Anchor with bright constellations:</strong> Trace Orion, Ursa Major, or Cassiopeia to star-hop toward fainter targets.
+                </li>
+                <li>
+                  <strong>Log sky conditions first:</strong> Note transparency, wind, and atmospheric steadiness before sketching objects.
+                </li>
+                <li>
+                  <strong>Cap optics before stepping indoors:</strong> Prevent condensation by letting cold glass warm slowly inside its case.
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <aside class="panel aside-card" aria-label="Dark sky and Bortle reference">
+            <figure class="aside-media">
+              <img
+                src="images/night-sky.jpg"
+                alt="Milky Way dust band arching over dark mountain silhouettes under a crisp starry sky"
+                width="1000"
+                height="625"
+              >
+            </figure>
+            <h3>Understanding Sky Darkness</h3>
+            <p>
+              Astronomers rate light pollution using the <strong>Bortle Dark-Sky Scale</strong> (Class 1 to Class 9).
+              Even from a Class 6 suburban yard, the Moon, Jupiter's four Galilean moons, Saturn's rings,
+              and bright open clusters remain cleanly visible.
+            </p>
+            <ul class="bortle-list">
+              <li><span>Class 1-2</span> Excellent dark-sky site; Milky Way casts faint shadows.</li>
+              <li><span>Class 3-4</span> Rural sky; dust lanes and Andromeda visible unaided.</li>
+              <li><span>Class 5-6</span> Suburban sky; use binoculars for Messier clusters.</li>
+              <li><span>Class 7-9</span> Urban core; focus on Moon, planets, and double stars.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Ground vs. Space Observatories -->
+    <section id="observatories" class="section" aria-labelledby="observatories-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">03 / Instrumentation &amp; Trade-Offs</p>
+          <h2 id="observatories-heading">Ground vs. Space Observatories</h2>
+          <p>
+            Earth's atmosphere scatters starlight and blocks ultraviolet, X-ray, and most infrared
+            wavelengths—forcing astronomers to balance orbital clarity against ground-based scale.
+          </p>
+        </header>
+
+        <div class="compare-grid">
+          <article class="panel">
+            <h3>Ground-Based Observatories</h3>
+            <p class="panel-intro">
+              Built on dry, high-altitude peaks such as Mauna Kea (Hawaii) and Cerro Paranal (Chile).
+            </p>
+            <ul class="spec-list">
+              <li><strong>Massive apertures:</strong> Mirrors 8 m to 39 m across gather far more photons than launch-constrained rockets allow.</li>
+              <li><strong>Adaptive optics:</strong> Laser guide stars and deformable mirrors correct atmospheric twinkling in real time.</li>
+              <li><strong>Upgradable instruments:</strong> Spectrographs and cameras can be swapped and repaired throughout a multi-decade lifespan.</li>
+              <li><strong>Limitation:</strong> Restricted mainly to optical and radio windows due to atmospheric absorption and weather.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <h3>Space-Based Observatories</h3>
+            <p class="panel-intro">
+              Placed in low Earth orbit or Lagrange points (L2) completely above atmospheric interference.
+            </p>
+            <ul class="spec-list">
+              <li><strong>Full-spectrum access:</strong> Captures gamma rays, X-rays, ultraviolet, and mid-infrared light blocked by Earth's air.</li>
+              <li><strong>Diffraction-limited stability:</strong> Zero cloud cover, zero daylight scattering, and steady point-spread functions.</li>
+              <li><strong>Cryogenic cooling:</strong> Far-infrared sensors operate near absolute zero without thermal noise from warm air.</li>
+              <li><strong>Limitation:</strong> High launch costs, strict mass budgets, and little or no post-launch hardware servicing.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Ground versus space observatory comparison table">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Engineering Factor</th>
+                <th scope="col">Ground Observatories</th>
+                <th scope="col">Space Observatories</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Wavelength Coverage</th>
+                <td>Visible, near-IR, millimeter, and radio windows</td>
+                <td>Full electromagnetic spectrum (X-ray, UV, optical, IR)</td>
+              </tr>
+              <tr>
+                <th scope="row">Atmospheric Distortion</th>
+                <td>Requires adaptive optics to counter turbulence</td>
+                <td>None; operates in vacuum</td>
+              </tr>
+              <tr>
+                <th scope="row">Primary Mirror Scale</th>
+                <td>8 m - 39 m segmented apertures (VLT, ELT, Keck)</td>
+                <td>2.4 m - 6.5 m constrained by rocket fairings</td>
+              </tr>
+              <tr>
+                <th scope="row">Servicing &amp; Upgrades</th>
+                <td>Continuous on-site maintenance and instrument swaps</td>
+                <td>Usually unserviceable after launch (Hubble was an exception)</td>
+              </tr>
+              <tr>
+                <th scope="row">Typical Lifespan</th>
+                <td>30 to 50+ years with periodic upgrades</td>
+                <td>5 to 20 years depending on fuel and orbit stability</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Observation Log Notes -->
+    <section id="notes" class="section section-alt" aria-labelledby="notes-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">04 / Field Notebook</p>
+          <h2 id="notes-heading">Observation Log Notes</h2>
+          <p>
+            Keeping structured notes turns casual skywatching into repeatable observation. Below are
+            three sample entries logged with entry-level optics.
+          </p>
+        </header>
+
+        <div class="notes-layout">
+          <div class="notes-grid">
+            <article class="card log-entry">
+              <div class="log-header">
+                <time datetime="2026-01-18T21:40Z">2026-01-18 · 21:40 UTC</time>
+                <span class="tag">M42 / Orion</span>
+              </div>
+              <h3>Orion Nebula (Messier 42)</h3>
+              <dl class="log-meta">
+                <div>
+                  <dt>Optics</dt>
+                  <dd>10x50 Binoculars (Tripod)</dd>
+                </div>
+                <div>
+                  <dt>Sky Rating</dt>
+                  <dd>Bortle 5 · Seeing 3/5</dd>
+                </div>
+              </dl>
+              <p>
+                Visible immediately below Orion's Belt as a soft, fan-shaped slate-grey glow
+                surrounding the central Trapezium star group. Averted vision brings out faint
+                wings extending east-west across roughly one degree of sky.
+              </p>
+            </article>
+
+            <article class="card log-entry">
+              <div class="log-header">
+                <time datetime="2026-02-04T19:15Z">2026-02-04 · 19:15 UTC</time>
+                <span class="tag">Luna · Day 9</span>
+              </div>
+              <h3>Lunar Terminator &amp; Copernicus</h3>
+              <dl class="log-meta">
+                <div>
+                  <dt>Optics</dt>
+                  <dd>70mm Refractor · 45x</dd>
+                </div>
+                <div>
+                  <dt>Sky Rating</dt>
+                  <dd>Bortle 6 · Seeing 4/5</dd>
+                </div>
+              </dl>
+              <p>
+                Low-angle sunlight along the terminator throws terraced crater walls of
+                Copernicus into sharp relief. Bright ejecta rays stand out against Mare Imbrium;
+                minimal atmospheric shimmer allowed crisp views of the Apennine ridge.
+              </p>
+            </article>
+
+            <article class="card log-entry">
+              <div class="log-header">
+                <time datetime="2026-11-12T22:55Z">2026-11-12 · 22:55 UTC</time>
+                <span class="tag">M45 / Taurus</span>
+              </div>
+              <h3>Pleiades Open Cluster (M45)</h3>
+              <dl class="log-meta">
+                <div>
+                  <dt>Optics</dt>
+                  <dd>7x50 Binoculars (Handheld)</dd>
+                </div>
+                <div>
+                  <dt>Sky Rating</dt>
+                  <dd>Bortle 4 · Seeing 4/5</dd>
+                </div>
+              </dl>
+              <p>
+                Seven primary blue-white stars fill the center of the field with over two dozen
+                fainter cluster members forming a miniature dipper asterism. Clean contrast after
+                local fog cleared around 22:30 UTC.
+              </p>
+            </article>
+          </div>
+
+          <aside class="panel log-guide" aria-label="Observation log template">
+            <h3>What Every Log Entry Records</h3>
+            <p>
+              Consistent metadata lets you compare sky quality across seasons and spot how
+              optics or Moon phase affect faint details:
+            </p>
+            <ul class="spec-list">
+              <li><strong>Date &amp; UTC Time:</strong> Standardizes planetary and lunar positions.</li>
+              <li><strong>Site &amp; Bortle Class:</strong> Records horizon obstructions and ambient glow.</li>
+              <li><strong>Optics &amp; Magnification:</strong> Aperture size and eyepiece focal length.</li>
+              <li><strong>Seeing &amp; Transparency:</strong> Steadiness of stars (1-5) and haze level.</li>
+              <li><strong>Observed Sketch / Notes:</strong> Shape, brightness, and nearby guide stars.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Skyward — Space &amp; Astronomy Explorer</strong>
+        <p>Built with semantic HTML5 and modular CSS3. No frameworks or client scripts.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer section links">
+        <a href="#missions">Missions</a>
+        <a href="#stargazing">Stargazing</a>
+        <a href="#observatories">Observatories</a>
+        <a href="#notes">Log Notes</a>
+        <a href="#top">Back to Top</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
