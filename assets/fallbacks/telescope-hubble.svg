@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Hubble Space Telescope illustration">
+  <rect width="800" height="450" fill="#080d14"/>
+  <path d="M0 370 Q400 285 800 370 L800 450 L0 450 Z" fill="#123055" opacity="0.65"/>
+  <path d="M0 375 Q400 290 800 375" fill="none" stroke="#7aa6d6" stroke-width="2" opacity="0.6"/>
+  <!-- Solar arrays -->
+  <rect x="200" y="192" width="125" height="36" transform="rotate(-18 260 210)" fill="#1d4d85" stroke="#7aa6d6" stroke-width="1.5"/>
+  <rect x="475" y="192" width="125" height="36" transform="rotate(-18 540 210)" fill="#1d4d85" stroke="#7aa6d6" stroke-width="1.5"/>
+  <!-- Telescope body -->
+  <rect x="330" y="155" width="140" height="105" rx="12" transform="rotate(-18 400 205)" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="358" y="130" width="84" height="45" transform="rotate(-18 400 152)" fill="#94a3b8"/>
+</svg>

@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Skyward is a practical field guide to notable space missions, beginner stargazing checklists, ground vs. space observatories, and observation log notes.">
+  <meta name="description" content="Skyward is an interactive astronomy field guide featuring spaceflight missions, an interactive celestial explorer, planetary weight & age calculator, stargazing checklists, and observation logs.">
   <title>Skyward | Space &amp; Astronomy Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body id="top" class="nebula-mode">
+
+  <!-- Interactive deep-space starfield canvas (paused automatically in Telemetry Mode) -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="space-atmosphere" aria-hidden="true"></div>
 
   <!-- Sticky top navigation bar -->
   <header class="site-header">
@@ -22,12 +29,25 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul>
+          <li><a href="#explorer">Explorer</a></li>
+          <li><a href="#calculator">Worlds Lab</a></li>
           <li><a href="#missions">Missions</a></li>
           <li><a href="#stargazing">Stargazing</a></li>
           <li><a href="#observatories">Observatories</a></li>
           <li><a href="#notes">Log Notes</a></li>
         </ul>
       </nav>
+
+      <button
+        type="button"
+        id="mode-toggle"
+        class="mode-toggle"
+        aria-pressed="false"
+        title="Switch between Deep Space Nebula Mode and High-Contrast Telemetry Mode"
+      >
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="mode-toggle-label">Nebula Mode</span>
+      </button>
     </div>
   </header>
 
@@ -44,13 +64,14 @@
             trade-offs between ground and orbital observatories, and dated observation logs.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#missions">Browse Space Missions</a>
+            <a class="btn btn-primary" href="#explorer">Launch Celestial Explorer</a>
+            <a class="btn btn-secondary" href="#missions">Browse Space Missions</a>
             <a class="btn btn-secondary" href="#stargazing">Stargazing Checklist</a>
           </div>
           <dl class="hero-metrics" aria-label="Reference overview">
             <div>
               <dt>Focus Areas</dt>
-              <dd>4 Core Modules</dd>
+              <dd>6 Interactive Modules</dd>
             </div>
             <div>
               <dt>Optics Baseline</dt>
@@ -63,44 +84,262 @@
           </dl>
         </div>
 
-        <figure class="hero-figure">
-          <img
-            src="images/hero-nebula.jpg"
-            alt="Deep-space emission nebula showing cosmic dust pillars in slate-blue and warm copper tones against a dark starfield"
-            width="1280"
-            height="720"
+        <figure class="hero-figure telemetry-frame">
+          <button
+            type="button"
+            class="media-trigger"
+            data-lightbox-id="carina-hero"
+            aria-label="Open Carina emission nebula in high-resolution lightbox"
           >
+            <img
+              src="images/hero-nebula.jpg"
+              alt="Deep-space emission nebula showing cosmic dust pillars in slate-blue and warm copper tones against a dark starfield"
+              width="1280"
+              height="720"
+            >
+            <span class="zoom-badge">Inspect · NGC 3372</span>
+          </button>
           <figcaption>
+            <span class="telemetry-tag">CATALOG: NGC 3372 · ~8,500 LY</span>
             Emission nebula dust pillars: dense regions of ionized hydrogen and interstellar dust where new stars form.
           </figcaption>
         </figure>
       </div>
+
+      <!-- Astronomy Fact Ticker -->
+      <div class="container">
+        <aside class="fact-ticker glass-panel" aria-label="Verified cosmic fact ticker">
+          <div class="fact-meta">
+            <span class="tag" id="fact-category">Deep Space</span>
+            <span class="fact-index" id="fact-index">FACT 01 / 08</span>
+          </div>
+          <p id="fact-text" class="fact-text">
+            Light from the Andromeda Galaxy (M31) takes roughly 2.537 million years to reach Earth, making it the most distant object easily visible to the unaided eye.
+          </p>
+          <button type="button" id="next-fact-btn" class="btn btn-secondary btn-compact">
+            Next Cosmic Fact
+          </button>
+        </aside>
+      </div>
     </section>
 
-    <!-- Section 1: Notable Space Missions -->
+    <!-- Space Agencies & Missions Strip -->
+    <section class="agencies-strip" aria-label="Space Agencies and Programs">
+      <div class="container">
+        <div class="agencies-header">
+          <p class="eyebrow">Global Spaceflight &amp; Telemetry Partners</p>
+          <span class="agencies-note">Vector agency emblems &amp; mission archives</span>
+        </div>
+        <div class="agencies-grid">
+          <article class="agency-badge glass-panel">
+            <img src="assets/logos/nasa-emblem.svg" alt="NASA-inspired vector emblem" width="56" height="56">
+            <div>
+              <h3>NASA</h3>
+              <p>Apollo, Voyager, Hubble, JWST &amp; Artemis deep-space exploration</p>
+            </div>
+          </article>
+          <article class="agency-badge glass-panel">
+            <img src="assets/logos/isro-emblem.svg" alt="ISRO-inspired vector emblem" width="56" height="56">
+            <div>
+              <h3>ISRO</h3>
+              <p>Chandrayaan lunar south-pole landers, Aditya-L1 &amp; Mars Orbiter</p>
+            </div>
+          </article>
+          <article class="agency-badge glass-panel">
+            <img src="assets/logos/esa-emblem.svg" alt="ESA-inspired vector emblem" width="56" height="56">
+            <div>
+              <h3>ESA</h3>
+              <p>Gaia Milky Way astrometry, Euclid dark-universe survey &amp; JWST partner</p>
+            </div>
+          </article>
+          <article class="agency-badge glass-panel">
+            <img src="assets/logos/spacex-emblem.svg" alt="SpaceX-inspired vector emblem" width="56" height="56">
+            <div>
+              <h3>SpaceX</h3>
+              <p>Reusable Falcon 9 boosters, Dragon crew transport &amp; heavy-lift launch</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Section A: Celestial & Mission Explorer -->
+    <section id="explorer" class="section" aria-labelledby="explorer-heading">
+      <div class="container">
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-solar-system.svg"
+            alt="Solar System mission patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">00 / Interactive Catalog</p>
+            <h2 id="explorer-heading">Interactive Celestial &amp; Mission Explorer</h2>
+            <p>
+              Filter planets, nebulae, galaxies, and orbital telescopes below. Select any body
+              to inspect live telemetry or open its full mission brief in the lightbox gallery.
+            </p>
+          </div>
+        </header>
+
+        <div class="explorer-toolbar" role="tablist" aria-label="Filter celestial objects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Objects</button>
+          <button type="button" class="filter-btn" data-filter="planets" aria-pressed="false">Planets</button>
+          <button type="button" class="filter-btn" data-filter="deep-space" aria-pressed="false">Nebulae &amp; Galaxies</button>
+          <button type="button" class="filter-btn" data-filter="missions" aria-pressed="false">Telescopes &amp; Missions</button>
+        </div>
+
+        <!-- Live selected object telemetry inspector -->
+        <article id="explorer-inspector" class="inspector-panel glass-panel" aria-live="polite">
+          <div class="inspector-media">
+            <img
+              id="inspector-img"
+              src="https://images-assets.nasa.gov/image/KSC-2012-3323/KSC-2012-3323~medium.jpg"
+              alt="Mars globe showing iron-oxide surface and Valles Marineris canyon"
+              data-fallback="assets/fallbacks/planet-mars.svg"
+            >
+            <span class="telemetry-tag" id="inspector-catalog">SOL-IV · MARS</span>
+          </div>
+          <div class="inspector-body">
+            <div class="card-meta">
+              <img id="inspector-agency-logo" class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="Agency emblem" width="28" height="28">
+              <span class="tag" id="inspector-category">Planets</span>
+              <span class="meta-label" id="inspector-agency">NASA / Viking &amp; Perseverance</span>
+            </div>
+            <h3 id="inspector-title">Mars (The Red Planet)</h3>
+            <p id="inspector-summary">
+              Fourth planet from the Sun, home to Olympus Mons (the tallest known planetary volcano)
+              and Jezero Crater, an ancient river delta currently explored by Perseverance.
+            </p>
+            <dl class="inspector-stats">
+              <div>
+                <dt>Distance</dt>
+                <dd id="inspector-distance">227.9M km (1.52 AU)</dd>
+              </div>
+              <div>
+                <dt>Gravity / Scale</dt>
+                <dd id="inspector-scale">3.72 m/s² (6,779 km Ø)</dd>
+              </div>
+              <div>
+                <dt>Temperature</dt>
+                <dd id="inspector-temp">-65 °C avg (-140 to 20 °C)</dd>
+              </div>
+              <div>
+                <dt>Key Telemetry</dt>
+                <dd id="inspector-fact">687 Earth-day orbital period; 24h 37m solar day</dd>
+              </div>
+            </dl>
+            <div class="inspector-actions">
+              <button type="button" id="inspector-lightbox-btn" class="btn btn-primary btn-compact">
+                Open High-Res Brief
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dynamic filterable cards grid populated by script.js -->
+        <div id="explorer-grid" class="explorer-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Section B: Weight & Age on Other Worlds Calculator -->
+    <section id="calculator" class="section section-alt" aria-labelledby="calculator-heading">
+      <div class="container">
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-deep-space.svg"
+            alt="Orbital physics mission patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">00B / Planetary Physics Lab</p>
+            <h2 id="calculator-heading">Weight &amp; Age on Other Worlds</h2>
+            <p>
+              Surface gravity alters your weight while orbital distance changes how fast a planetary
+              year passes. Enter your Earth values to compute real-time results across six worlds.
+            </p>
+          </div>
+        </header>
+
+        <div class="calc-layout">
+          <form class="calc-controls glass-panel" id="worlds-form" onsubmit="return false;">
+            <div class="calc-field">
+              <label for="earth-weight">Earth Weight</label>
+              <div class="input-with-toggle">
+                <input type="number" id="earth-weight" min="1" max="500" step="0.5" value="65">
+                <div class="unit-switch" role="group" aria-label="Weight unit">
+                  <button type="button" class="unit-btn is-active" data-unit="kg">kg</button>
+                  <button type="button" class="unit-btn" data-unit="lbs">lbs</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label for="earth-age">Earth Age (Years)</label>
+              <input type="number" id="earth-age" min="1" max="120" step="0.5" value="20">
+            </div>
+
+            <div class="calc-presets">
+              <span class="meta-label">Quick Presets:</span>
+              <div class="preset-buttons">
+                <button type="button" class="preset-btn" data-weight="55" data-age="18">55 kg / 18 yrs</button>
+                <button type="button" class="preset-btn" data-weight="70" data-age="25">70 kg / 25 yrs</button>
+                <button type="button" class="preset-btn" data-weight="85" data-age="40">85 kg / 40 yrs</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="worlds-results" class="worlds-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Notable Space Missions (Preserved Content + Agency Badges + Lightbox) -->
     <section id="missions" class="section" aria-labelledby="missions-heading">
       <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">01 / Spaceflight Archive</p>
-          <h2 id="missions-heading">Notable Space Missions</h2>
-          <p>
-            Four milestones in robotic and crewed exploration, selected for the scientific
-            instruments and orbital techniques they introduced.
-          </p>
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-missions.svg"
+            alt="Spaceflight archive mission patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">01 / Spaceflight Archive</p>
+            <h2 id="missions-heading">Notable Space Missions</h2>
+            <p>
+              Four milestones in robotic and crewed exploration, selected for the scientific
+              instruments and orbital techniques they introduced.
+            </p>
+          </div>
         </header>
 
         <div class="missions-grid">
-          <article class="card mission-card">
+          <article class="card mission-card glass-panel">
             <figure class="card-media">
-              <img
-                src="images/apollo-lunar.jpg"
-                alt="Archival-style view of the cratered lunar surface with a lunar lander module under a dark sky"
-                width="1200"
-                height="675"
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-id="apollo-11"
+                aria-label="Inspect Apollo 11 mission image and brief"
               >
+                <img
+                  src="images/apollo-lunar.jpg"
+                  alt="Archival-style view of the cratered lunar surface with a lunar lander module under a dark sky"
+                  width="1200"
+                  height="675"
+                >
+                <span class="zoom-badge">Brief · AS-506</span>
+              </button>
             </figure>
             <div class="card-body">
               <div class="card-meta">
+                <img class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="NASA emblem" width="24" height="24">
                 <span class="tag">1969</span>
                 <span class="meta-label">Crewed Lunar Landing</span>
               </div>
@@ -117,17 +356,27 @@
             </div>
           </article>
 
-          <article class="card mission-card">
+          <article class="card mission-card glass-panel">
             <figure class="card-media">
-              <img
-                src="images/jwst-deepfield.jpg"
-                alt="Deep-field astronomical photograph showing thousands of distant amber and white galaxies with six-point diffraction spikes"
-                width="1200"
-                height="675"
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-id="jwst-mission"
+                aria-label="Inspect James Webb Space Telescope deep field image and brief"
               >
+                <img
+                  src="images/jwst-deepfield.jpg"
+                  alt="Deep-field astronomical photograph showing thousands of distant amber and white galaxies with six-point diffraction spikes"
+                  width="1200"
+                  height="675"
+                >
+                <span class="zoom-badge">Brief · JWST L2</span>
+              </button>
             </figure>
             <div class="card-body">
               <div class="card-meta">
+                <img class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="NASA emblem" width="24" height="24">
+                <img class="mini-agency-logo" src="assets/logos/esa-emblem.svg" alt="ESA emblem" width="24" height="24">
                 <span class="tag">2021</span>
                 <span class="meta-label">Sun-Earth L2 Orbit</span>
               </div>
@@ -144,9 +393,27 @@
             </div>
           </article>
 
-          <article class="card mission-card mission-card-compact">
+          <article class="card mission-card glass-panel">
+            <figure class="card-media">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-id="voyager-1"
+                aria-label="Inspect Voyager 1 interstellar mission image and brief"
+              >
+                <img
+                  src="https://images-assets.nasa.gov/image/PIA22915/PIA22915~small.jpg"
+                  alt="Voyager spacecraft crossing the outer heliosphere into interstellar space"
+                  data-fallback="assets/fallbacks/probe-voyager.svg"
+                  width="1200"
+                  height="675"
+                >
+                <span class="zoom-badge">Brief · VGR-1</span>
+              </button>
+            </figure>
             <div class="card-body">
               <div class="card-meta">
+                <img class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="NASA emblem" width="24" height="24">
                 <span class="tag">1977</span>
                 <span class="meta-label">Interstellar Space</span>
               </div>
@@ -163,9 +430,27 @@
             </div>
           </article>
 
-          <article class="card mission-card mission-card-compact">
+          <article class="card mission-card glass-panel">
+            <figure class="card-media">
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-id="perseverance"
+                aria-label="Inspect Mars Perseverance rover mission image and brief"
+              >
+                <img
+                  src="https://images-assets.nasa.gov/image/PIA24320/PIA24320~medium.jpg"
+                  alt="Mars Perseverance rover landing in Jezero Crater"
+                  data-fallback="assets/fallbacks/planet-mars.svg"
+                  width="1200"
+                  height="675"
+                >
+                <span class="zoom-badge">Brief · MARS 2020</span>
+              </button>
+            </figure>
             <div class="card-body">
               <div class="card-meta">
+                <img class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="NASA emblem" width="24" height="24">
                 <span class="tag">2021</span>
                 <span class="meta-label">Jezero Crater, Mars</span>
               </div>
@@ -185,21 +470,30 @@
       </div>
     </section>
 
-    <!-- Section 2: Beginner Stargazing Checklists -->
+    <!-- Section 2: Beginner Stargazing Checklists (Preserved Content + Lightbox) -->
     <section id="stargazing" class="section section-alt" aria-labelledby="stargazing-heading">
       <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">02 / Field Preparation</p>
-          <h2 id="stargazing-heading">Beginner Stargazing Checklists</h2>
-          <p>
-            Consistent night-sky sessions depend more on preparation and dark adaptation than on
-            expensive telescopes. Use these two checklists before heading outside.
-          </p>
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-deep-space.svg"
+            alt="Constellation stargazing patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">02 / Field Preparation</p>
+            <h2 id="stargazing-heading">Beginner Stargazing Checklists</h2>
+            <p>
+              Consistent night-sky sessions depend more on preparation and dark adaptation than on
+              expensive telescopes. Use these two checklists before heading outside.
+            </p>
+          </div>
         </header>
 
         <div class="checklist-layout">
           <div class="checklist-groups">
-            <article class="panel">
+            <article class="panel glass-panel">
               <h3>Essential Kit Checklist</h3>
               <p class="panel-intro">Pack light so setup takes under five minutes in the dark.</p>
               <ul class="check-list">
@@ -221,7 +515,7 @@
               </ul>
             </article>
 
-            <article class="panel">
+            <article class="panel glass-panel">
               <h3>Six-Step Session Routine</h3>
               <p class="panel-intro">Follow this sequence from planning at home to packing up.</p>
               <ol class="step-list">
@@ -247,14 +541,22 @@
             </article>
           </div>
 
-          <aside class="panel aside-card" aria-label="Dark sky and Bortle reference">
+          <aside class="panel aside-card glass-panel" aria-label="Dark sky and Bortle reference">
             <figure class="aside-media">
-              <img
-                src="images/night-sky.jpg"
-                alt="Milky Way dust band arching over dark mountain silhouettes under a crisp starry sky"
-                width="1000"
-                height="625"
+              <button
+                type="button"
+                class="media-trigger"
+                data-lightbox-id="milky-way-sky"
+                aria-label="Inspect Milky Way dark sky photograph in lightbox"
               >
+                <img
+                  src="images/night-sky.jpg"
+                  alt="Milky Way dust band arching over dark mountain silhouettes under a crisp starry sky"
+                  width="1000"
+                  height="625"
+                >
+                <span class="zoom-badge">Inspect · BORTLE 1-2</span>
+              </button>
             </figure>
             <h3>Understanding Sky Darkness</h3>
             <p>
@@ -273,20 +575,29 @@
       </div>
     </section>
 
-    <!-- Section 3: Ground vs. Space Observatories -->
+    <!-- Section 3: Ground vs. Space Observatories (Preserved Content) -->
     <section id="observatories" class="section" aria-labelledby="observatories-heading">
       <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">03 / Instrumentation &amp; Trade-Offs</p>
-          <h2 id="observatories-heading">Ground vs. Space Observatories</h2>
-          <p>
-            Earth's atmosphere scatters starlight and blocks ultraviolet, X-ray, and most infrared
-            wavelengths—forcing astronomers to balance orbital clarity against ground-based scale.
-          </p>
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-telescopes.svg"
+            alt="Segmented mirror telescope patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">03 / Instrumentation &amp; Trade-Offs</p>
+            <h2 id="observatories-heading">Ground vs. Space Observatories</h2>
+            <p>
+              Earth's atmosphere scatters starlight and blocks ultraviolet, X-ray, and most infrared
+              wavelengths—forcing astronomers to balance orbital clarity against ground-based scale.
+            </p>
+          </div>
         </header>
 
         <div class="compare-grid">
-          <article class="panel">
+          <article class="panel glass-panel">
             <h3>Ground-Based Observatories</h3>
             <p class="panel-intro">
               Built on dry, high-altitude peaks such as Mauna Kea (Hawaii) and Cerro Paranal (Chile).
@@ -299,7 +610,7 @@
             </ul>
           </article>
 
-          <article class="panel">
+          <article class="panel glass-panel">
             <h3>Space-Based Observatories</h3>
             <p class="panel-intro">
               Placed in low Earth orbit or Lagrange points (L2) completely above atmospheric interference.
@@ -313,7 +624,7 @@
           </article>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="Ground versus space observatory comparison table">
+        <div class="table-wrap glass-panel" role="region" aria-label="Ground versus space observatory comparison table">
           <table class="compare-table">
             <thead>
               <tr>
@@ -354,21 +665,30 @@
       </div>
     </section>
 
-    <!-- Section 4: Observation Log Notes -->
+    <!-- Section 4: Observation Log Notes (Preserved Content) -->
     <section id="notes" class="section section-alt" aria-labelledby="notes-heading">
       <div class="container">
-        <header class="section-header">
-          <p class="eyebrow">04 / Field Notebook</p>
-          <h2 id="notes-heading">Observation Log Notes</h2>
-          <p>
-            Keeping structured notes turns casual skywatching into repeatable observation. Below are
-            three sample entries logged with entry-level optics.
-          </p>
+        <header class="section-header section-header-with-patch">
+          <img
+            class="section-patch"
+            src="assets/logos/patch-deep-space.svg"
+            alt="Field observation log patch"
+            width="60"
+            height="60"
+          >
+          <div>
+            <p class="eyebrow">04 / Field Notebook</p>
+            <h2 id="notes-heading">Observation Log Notes</h2>
+            <p>
+              Keeping structured notes turns casual skywatching into repeatable observation. Below are
+              three sample entries logged with entry-level optics.
+            </p>
+          </div>
         </header>
 
         <div class="notes-layout">
           <div class="notes-grid">
-            <article class="card log-entry">
+            <article class="card log-entry glass-panel">
               <div class="log-header">
                 <time datetime="2026-01-18T21:40Z">2026-01-18 · 21:40 UTC</time>
                 <span class="tag">M42 / Orion</span>
@@ -391,7 +711,7 @@
               </p>
             </article>
 
-            <article class="card log-entry">
+            <article class="card log-entry glass-panel">
               <div class="log-header">
                 <time datetime="2026-02-04T19:15Z">2026-02-04 · 19:15 UTC</time>
                 <span class="tag">Luna · Day 9</span>
@@ -414,7 +734,7 @@
               </p>
             </article>
 
-            <article class="card log-entry">
+            <article class="card log-entry glass-panel">
               <div class="log-header">
                 <time datetime="2026-11-12T22:55Z">2026-11-12 · 22:55 UTC</time>
                 <span class="tag">M45 / Taurus</span>
@@ -438,7 +758,7 @@
             </article>
           </div>
 
-          <aside class="panel log-guide" aria-label="Observation log template">
+          <aside class="panel log-guide glass-panel" aria-label="Observation log template">
             <h3>What Every Log Entry Records</h3>
             <p>
               Consistent metadata lets you compare sky quality across seasons and spot how
@@ -461,10 +781,12 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>Skyward — Space &amp; Astronomy Explorer</strong>
-        <p>Built with semantic HTML5 and modular CSS3. No frameworks or client scripts.</p>
+        <p>Semantic HTML5, layered CSS3 deep-space styling, offline-safe vector badges, and vanilla JS telemetry.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer section links">
+        <a href="#explorer">Explorer</a>
+        <a href="#calculator">Worlds Lab</a>
         <a href="#missions">Missions</a>
         <a href="#stargazing">Stargazing</a>
         <a href="#observatories">Observatories</a>
@@ -474,5 +796,65 @@
     </div>
   </footer>
 
+  <!-- Lightbox Image Gallery & Mission Brief Modal -->
+  <div
+    id="lightbox-modal"
+    class="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-close-modal="true"></div>
+    <div class="lightbox-dialog glass-panel">
+      <header class="lightbox-header">
+        <div class="lightbox-title-group">
+          <img id="modal-agency-logo" class="mini-agency-logo" src="assets/logos/nasa-emblem.svg" alt="Agency emblem" width="28" height="28">
+          <div>
+            <span id="modal-catalog" class="telemetry-tag">CATALOG ID</span>
+            <h2 id="modal-title">Object Title</h2>
+          </div>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">×</button>
+      </header>
+
+      <div class="lightbox-content">
+        <figure class="lightbox-media">
+          <img id="modal-img" src="images/hero-nebula.jpg" alt="">
+        </figure>
+        <div class="lightbox-details">
+          <p id="modal-summary" class="modal-summary"></p>
+          <dl class="inspector-stats">
+            <div>
+              <dt>Distance</dt>
+              <dd id="modal-distance">—</dd>
+            </div>
+            <div>
+              <dt>Scale / Gravity</dt>
+              <dd id="modal-scale">—</dd>
+            </div>
+            <div>
+              <dt>Temperature</dt>
+              <dd id="modal-temp">—</dd>
+            </div>
+            <div>
+              <dt>Mission / Fact</dt>
+              <dd id="modal-fact">—</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <footer class="lightbox-footer">
+        <span id="modal-counter" class="meta-label">1 / 12</span>
+        <div class="lightbox-nav">
+          <button type="button" id="modal-prev-btn" class="btn btn-secondary btn-compact">← Previous</button>
+          <button type="button" id="modal-next-btn" class="btn btn-secondary btn-compact">Next →</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>

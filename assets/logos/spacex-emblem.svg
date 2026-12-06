@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="spacex-title">
+  <title id="spacex-title">SpaceX-inspired orbital launch vector emblem</title>
+  <circle cx="60" cy="60" r="54" fill="#0d131b" stroke="#475569" stroke-width="2.5"/>
+  <!-- Sweeping orbital trajectory arc -->
+  <path d="M22 76 Q58 46 98 28" fill="none" stroke="#7aa6d6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M30 82 L88 40" fill="none" stroke="#e6edf3" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <polygon points="98,28 89,30 94,36" fill="#d4a359"/>
+  <text x="60" y="95" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" letter-spacing="1.8">SPACEX</text>
+</svg>

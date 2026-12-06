@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Artemis lunar mission illustration">
+  <rect width="800" height="450" fill="#080d14"/>
+  <g fill="#e6edf3" opacity="0.75">
+    <circle cx="140" cy="80" r="1.4"/><circle cx="650" cy="95" r="1.6"/><circle cx="520" cy="60" r="1.2"/>
+  </g>
+  <!-- Crescent Moon -->
+  <circle cx="480" cy="235" r="120" fill="#cbd5e1"/>
+  <circle cx="515" cy="222" r="112" fill="#080d14"/>
+  <!-- Orion spacecraft silhouette -->
+  <polygon points="270,210 310,192 310,228" fill="#e6edf3"/>
+  <rect x="310" y="196" width="44" height="28" rx="3" fill="#64748b"/>
+  <rect x="316" y="158" width="12" height="38" fill="#3b82f6" opacity="0.8"/>
+  <rect x="316" y="224" width="12" height="38" fill="#3b82f6" opacity="0.8"/>
+</svg>

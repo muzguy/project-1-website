@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Voyager deep-space probe illustration">
+  <rect width="800" height="450" fill="#080d14"/>
+  <g fill="#e6edf3" opacity="0.75">
+    <circle cx="120" cy="90" r="1.5"/><circle cx="680" cy="115" r="1.7"/><circle cx="540" cy="360" r="1.4"/><circle cx="210" cy="340" r="1.2"/>
+  </g>
+  <!-- High-gain dish -->
+  <ellipse cx="385" cy="210" rx="95" ry="38" transform="rotate(-15 385 210)" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <line x1="385" y1="210" x2="365" y2="145" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="385" y1="210" x2="430" y2="155" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Magnetometer boom -->
+  <line x1="415" y1="220" x2="620" y2="295" stroke="#d4a359" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <!-- RTG boom -->
+  <line x1="350" y1="230" x2="230" y2="295" stroke="#7aa6d6" stroke-width="4"/>
+  <circle cx="385" cy="210" r="18" fill="#475569"/>
+</svg>

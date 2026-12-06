@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="esa-title">
+  <title id="esa-title">ESA-inspired space agency vector emblem</title>
+  <circle cx="60" cy="60" r="54" fill="#0b2e59" stroke="#5b8cc7" stroke-width="2.5"/>
+  <!-- Precision orbital ellipses -->
+  <ellipse cx="60" cy="54" rx="40" ry="15" transform="rotate(-14 60 54)" fill="none" stroke="#93c5fd" stroke-width="2"/>
+  <circle cx="90" cy="39" r="3.5" fill="#e6edf3"/>
+  <circle cx="28" cy="40" r="1.4" fill="#93c5fd"/>
+  <circle cx="46" cy="26" r="1.2" fill="#93c5fd"/>
+  <!-- Minimalist geometric wordmark -->
+  <text x="60" y="64" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700" letter-spacing="3">esa</text>
+  <text x="60" y="96" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.5">EUROPEAN SPACE</text>
+</svg>

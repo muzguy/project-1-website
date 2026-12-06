@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Jupiter illustration">
+  <defs>
+    <radialGradient id="jup-grad" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#e8d2b5"/>
+      <stop offset="55%" stop-color="#b9865b"/>
+      <stop offset="100%" stop-color="#2c1d12"/>
+    </radialGradient>
+    <clipPath id="jup-clip"><circle cx="400" cy="225" r="150"/></clipPath>
+  </defs>
+  <rect width="800" height="450" fill="#080d14"/>
+  <g fill="#e6edf3" opacity="0.65">
+    <circle cx="110" cy="85" r="1.6"/><circle cx="650" cy="80" r="1.4"/><circle cx="710" cy="340" r="1.7"/>
+  </g>
+  <circle cx="400" cy="225" r="150" fill="url(#jup-grad)"/>
+  <g clip-path="url(#jup-clip)" opacity="0.55">
+    <rect x="240" y="135" width="320" height="22" fill="#8d5534"/>
+    <rect x="240" y="180" width="320" height="28" fill="#6d3e24"/>
+    <rect x="240" y="232" width="320" height="18" fill="#9c6b47"/>
+    <rect x="240" y="275" width="320" height="24" fill="#5e361f"/>
+    <ellipse cx="445" cy="252" rx="28" ry="15" fill="#c75233"/>
+  </g>
+</svg>

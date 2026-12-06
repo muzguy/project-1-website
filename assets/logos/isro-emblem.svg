@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="isro-title">
+  <title id="isro-title">ISRO-inspired space agency vector emblem</title>
+  <circle cx="60" cy="60" r="54" fill="#101a28" stroke="#3b5370" stroke-width="2.5"/>
+  <!-- Orbital arc -->
+  <path d="M20 72 A44 26 -18 0 1 100 44" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Orange aerodynamic launch arrow -->
+  <path d="M24 78 L64 26 L76 54 L96 42 L68 74 L58 56 Z" fill="#f97316"/>
+  <!-- Blue satellite wing -->
+  <path d="M40 72 L78 60 L66 86 Z" fill="#0284c7" opacity="0.95"/>
+  <circle cx="95" cy="36" r="4" fill="#f97316"/>
+  <text x="60" y="102" text-anchor="middle" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2">ISRO</text>
+</svg>
